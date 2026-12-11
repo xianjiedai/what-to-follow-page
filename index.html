@@ -21,19 +21,23 @@
 <section class="hero page-hero">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
-      <h1 class="publication-title">What to Follow in In-Context Imitation Learning</h1>
+      <h1 class="publication-title">What to Follow<br class="br-m"> in<br class="br-d"> In&#8209;Context<br class="br-m"> Imitation Learning</h1>
       <p class="publication-subtitle">
-        <b>OPTIC</b>: <span class="obj">O</span>bject-or-<span class="pos">P</span>osition <b>T</b>ests for <b>I</b>n-<b>C</b>ontext imitation learning
+        <b>OPTIC</b>: <span class="nw"><span class="obj">O</span>bject&#8209;or&#8209;<span class="pos">P</span>osition <b>T</b>ests</span> <span class="nw">for <b>I</b>n&#8209;<b>C</b>ontext imitation learning</span>
       </p>
 
       <div class="publication-authors">
-        <span class="author">Xianjie Dai<sup>1,*</sup></span>
-        <span class="author">Li Mi<sup>2,*</sup></span>
-        <span class="author">Ahmad Mouri Zadeh Khaki<sup>1</sup></span>
-        <span class="author">Kyunghwan Choi<sup>1</sup></span>
-        <span class="author">Mohamed Elhoseiny<sup>3</sup></span>
-        <span class="author">Heye Huang<sup>1,&dagger;</sup></span>
-        <span class="author">Jian Ding<sup>3,&dagger;</sup></span>
+        <div class="author-row">
+          <span class="author">Xianjie Dai<sup>1,*</sup></span>
+          <span class="author">Li Mi<sup>2,*</sup></span>
+          <span class="author">Ahmad Mouri Zadeh Khaki<sup>1</sup></span>
+          <span class="author">Kyunghwan Choi<sup>1</sup></span>
+        </div>
+        <div class="author-row">
+          <span class="author">Mohamed Elhoseiny<sup>3</sup></span>
+          <span class="author">Heye Huang<sup>1,&dagger;</sup></span>
+          <span class="author">Jian Ding<sup>3,&dagger;</sup></span>
+        </div>
       </div>
       <div class="publication-affiliations">
         <span><sup>1</sup>KAIST</span>
@@ -244,33 +248,27 @@
 
     <h3 class="sub-title">One model can hold both abilities</h3>
     <div class="prose has-text-justified">
-      <p>
-        Re-pairing yields one specialist per cue. Can a single model hold both abilities and follow whichever cue it is told to?
-        We compare three signals that tell a single model which cue to follow.
-      </p>
+      <p>Can one model follow whichever cue it is told to? We test three signals.</p>
     </div>
     <div class="signal-cards">
       <div class="signal-card">
         <div class="s-name">Mode token</div>
-        <div class="s-what">An extra input in the context: follow the object, or follow the position.</div>
-        <div class="s-result">The unified models reach nonzero success in both tests, where their Match models score zero in the Object-follow test. On average, ICRT and ICLR outperform their Match models, while BPP and Instant-Fold perform worse.</div>
+        <div class="s-what">An extra input: follow the object or the position.</div>
+        <div class="s-num">3<span class="s-of"> of 12</span></div>
+        <div class="s-label">models reach both of their specialists</div>
       </div>
       <div class="signal-card">
         <div class="s-name">Language</div>
-        <div class="s-what">A task description that names the target, e.g. &ldquo;insert the plug into the cyan socket at the top&rdquo;.</div>
-        <div class="s-result">ContextFlow reaches <b>68.3%</b> in the Object-follow test on average, against <b>19.0%</b> for its Object specialist.</div>
+        <div class="s-what">A task description that names the target.</div>
+        <div class="s-num">68.3%</div>
+        <div class="s-label">Object-follow success of ContextFlow, vs. 19.0% for its Object specialist</div>
       </div>
       <div class="signal-card">
         <div class="s-name">Two demonstrations</div>
         <div class="s-what">The cue the two demonstrations share is the one to follow.</div>
-        <div class="s-result">ICRT and BPP both outperform their Match models on average (Suites 1 and 2); BPP by <b>7.0</b> points.</div>
+        <div class="s-num">+7.0</div>
+        <div class="s-label">points over the Match model (BPP, both tests, Suites 1&ndash;2)</div>
       </div>
-    </div>
-    <div class="prose has-text-justified" style="margin-top: 1.25rem;">
-      <p>
-        Mode tokens can enable both abilities in one model but are not always effective, while language, which names the target directly,
-        complements the demonstration and reduces the ambiguity in what to follow.
-      </p>
     </div>
   </div>
 </section>
