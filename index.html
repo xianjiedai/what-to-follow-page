@@ -90,7 +90,7 @@
     <div class="prose has-text-justified">
       <p>
         ICIL allows a robot policy to perform a task in a new scene following a demonstration, without updating its weights.
-        In common evaluations, however, the object and position cues are mostly aligned between the demonstration and the new scene,
+        In common simulation benchmarks, however, the object and position cues are mostly aligned between the demonstration and the new scene,
         so a success does not show which one the policy followed.
         We introduce <b>OPTIC</b>, a benchmark that tells the two cues apart, and use it to evaluate six ICIL policies,
         both end-to-end and optimization-based, on placement, pouring, and insertion tasks, each at three generalization levels.
@@ -107,7 +107,7 @@
       <p>
         The target scene and its correct action stay fixed; only the demonstration changes.
         In the <span class="obj">Object-follow test</span> the demonstration shares only the object, in the <span class="pos">Spatial-follow test</span> only the position,
-        and in the <span class="mat">Match test</span> both, as in most current evaluations.
+        and in the <span class="mat">Match test</span> both.
         Training pairs are built the same three ways from the same recorded episodes, giving Object specialists, Spatial specialists, and Match models.
       </p>
     </div>
@@ -199,9 +199,10 @@
     <h3 class="sub-title">Re-pairing changes what a policy follows</h3>
     <div class="prose has-text-justified">
       <p>
-        Re-pairing the same recorded episodes, without new data or architectural changes, shifts which cue a policy follows.
-        Following the object is much harder to learn: excluding IMOP, Object specialists average 19.6% in the Object-follow test,
-        against 68.4% for Spatial specialists in the Spatial-follow test.
+        Re-pairing the same recorded episodes, without new data or architectural changes, shifts which cue a policy follows:
+        measured against the Match models' Match-test success, Object-follow success rises from 1.7% to 34.2%.
+        Following the object is much harder to learn for the end-to-end policies: their Object specialists average 19.6% in the Object-follow test,
+        against 68.4% for their Spatial specialists in the Spatial-follow test.
       </p>
     </div>
     <div class="table-card">
@@ -264,7 +265,7 @@
         <div class="s-label">Object-follow success of ContextFlow, vs. 19.0% for its Object specialist</div>
       </div>
       <div class="signal-card">
-        <div class="s-name">Two demonstrations</div>
+        <div class="s-name">Dual demonstrations</div>
         <div class="s-what">The cue the two demonstrations share is the one to follow.</div>
         <div class="s-num">+7.0</div>
         <div class="s-label">points over the Match model (BPP, both tests, Suites 1&ndash;2)</div>
@@ -326,7 +327,7 @@
         </video>
       </div>
       <p class="v-note">
-        Rows: mode token (ICRT, Suite 3), language (ContextFlow, Suite 3) and two demonstrations (ICRT, Suite 1). Each row keeps its model and its L2 target scene across the two tabs; the demonstrations follow the test. Real time.
+        Rows: mode token (ICRT, Suite 3), language (ContextFlow, Suite 3) and dual demonstrations (ICRT, Suite 1). Each row keeps its model and its L2 target scene across the two tabs; the demonstrations follow the test. Real time.
       </p>
     </div>
   </div>
